@@ -1,0 +1,227 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="AeroCue" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" Topmost="True" ShowInTaskbar="True" SizeToContent="WidthAndHeight" WindowStartupLocation="Manual" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" Foreground="#F8F6F2" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Quiet" Color="#BFBDB6"/>
+  <LinearGradientBrush x:Key="Pearl" StartPoint=".22,0" EndPoint=".85,1"><GradientStop Color="#FFFDF7" Offset="0"/><GradientStop Color="#F6F3EC" Offset=".48"/><GradientStop Color="#E9E5DF" Offset="1"/></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Rim" StartPoint=".2,0" EndPoint=".6,1"><GradientStop Color="#62FFF6E8" Offset="0"/><GradientStop Color="#29FFFBF2" Offset=".4"/><GradientStop Color="#43F2E8D9" Offset="1"/></LinearGradientBrush>
+  <LinearGradientBrush x:Key="Surface" StartPoint=".5,0" EndPoint=".5,1"><GradientStop Color="#FE272624" Offset="0"/><GradientStop Color="#FD1C1B1A" Offset=".65"/><GradientStop Color="#FE1C1B1A" Offset="1"/></LinearGradientBrush>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="#18FFF8EF"/><Setter Property="BorderBrush" Value="#23FFF7EE"/><Setter Property="Foreground" Value="#FFFDF9"/><Setter Property="Padding" Value="13,7"/><Setter Property="MinHeight" Value="40"/><Setter Property="MinWidth" Value="38"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Grid RenderTransformOrigin=".5,.5">
+     <Grid.RenderTransform><ScaleTransform x:Name="Zoom"/></Grid.RenderTransform>
+     <Border Name="Bg" CornerRadius="13" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"/>
+     <Border Name="Hover" CornerRadius="13" Opacity="0" Background="#22FFFFFF"/>
+     <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True">
+      <Trigger.EnterActions><BeginStoryboard><Storyboard>
+       <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.14"/>
+       <DoubleAnimation Storyboard.TargetName="Zoom" Storyboard.TargetProperty="ScaleX" To="1.025" Duration="0:0:0.15"/>
+       <DoubleAnimation Storyboard.TargetName="Zoom" Storyboard.TargetProperty="ScaleY" To="1.025" Duration="0:0:0.15"/>
+      </Storyboard></BeginStoryboard></Trigger.EnterActions>
+      <Trigger.ExitActions><BeginStoryboard><Storyboard>
+       <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18"/>
+       <DoubleAnimation Storyboard.TargetName="Zoom" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.16"/>
+       <DoubleAnimation Storyboard.TargetName="Zoom" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.16"/>
+      </Storyboard></BeginStoryboard></Trigger.ExitActions>
+     </Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bg" Property="Opacity" Value=".6"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bg" Property="BorderBrush" Value="#FFAC72"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Bare" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#CDCAC5"/><Setter Property="Padding" Value="3"/><Setter Property="MinHeight" Value="36"/><Setter Property="MinWidth" Value="36"/></Style>
+  <Style x:Key="Line" TargetType="Path"><Setter Property="Stroke" Value="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}"/><Setter Property="StrokeThickness" Value="1.65"/><Setter Property="StrokeStartLineCap" Value="Round"/><Setter Property="StrokeEndLineCap" Value="Round"/><Setter Property="StrokeLineJoin" Value="Round"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+    <Border Name="Option" Background="Transparent" CornerRadius="10" Padding="13,0" Height="43"><Grid>
+     <ContentPresenter VerticalAlignment="Center" Margin="0,0,24,0" TextElement.Foreground="#FFFFFC"/>
+     <Path Name="Check" Data="M1 6 L5 10 14 1" Stroke="#FF9C58" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Hidden"/>
+    </Grid></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Check" Property="Visibility" Value="Visible"/><Setter TargetName="Option" Property="Background" Value="#33DA9154"/></Trigger>
+     <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Option" Property="Background" Value="#49453F"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="MinHeight" Value="44"/><Setter Property="Foreground" Value="White"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <ToggleButton Name="T" Focusable="False" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Name="Capsule" Background="#880F0E0D" CornerRadius="13" BorderBrush="#54514D" BorderThickness="1"><Path Name="Caret" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0" Stroke="#DEDCD7" StrokeThickness="1.6" Data="M0,0 L5,5 10,0"/></Border>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Capsule" Property="BorderBrush" Value="#998D80"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="Capsule" Property="BorderBrush" Value="#F5B67F"/><Setter TargetName="Caret" Property="Data" Value="M0,5 L5,0 10,5"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" VerticalAlignment="Center" Margin="15,0,32,0" IsHitTestVisible="False"/>
+     <Popup Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" VerticalOffset="5" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False" PopupAnimation="Slide">
+      <Border MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" Background="#FE292827" BorderBrush="#65C9C3B9" BorderThickness="1" CornerRadius="16" Padding="5"><ScrollViewer MaxHeight="225" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></Border>
+     </Popup>
+    </Grid>
+    <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#F8F7F5"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/></Style>
+  <Style x:Key="Caption" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Quiet}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontSize" Value="13"/><Setter Property="LineHeight" Value="19"/></Style>
+   <Style x:Key="Orbit" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Width" Value="45"/><Setter Property="Height" Value="45"/><Setter Property="Padding" Value="0"/><Setter Property="Background" Value="#FC222120"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+     <Grid RenderTransformOrigin=".5,.5"><Grid.RenderTransform><ScaleTransform x:Name="Lift"/></Grid.RenderTransform>
+      <Ellipse Name="Edge" Fill="{TemplateBinding Background}" Stroke="#70FFF1E9" StrokeThickness="1"/>
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+       <Setter TargetName="Edge" Property="Stroke" Value="#FFF6E5"/>
+       <Trigger.EnterActions><BeginStoryboard><Storyboard>
+        <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="ScaleX" To="1.10" Duration="0:0:0.20" DecelerationRatio=".9"/>
+        <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="ScaleY" To="1.10" Duration="0:0:0.20" DecelerationRatio=".9"/>
+       </Storyboard></BeginStoryboard></Trigger.EnterActions>
+       <Trigger.ExitActions><BeginStoryboard><Storyboard>
+        <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.16"/>
+        <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.16"/>
+       </Storyboard></BeginStoryboard></Trigger.ExitActions>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Edge" Property="Opacity" Value=".7"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Name="Frame" Margin="10,0,10,12">
+  <Border Name="Panel" Visibility="Collapsed" Margin="0,97,0,0" VerticalAlignment="Top" Background="{StaticResource Surface}" CornerRadius="28" BorderBrush="{StaticResource Rim}" BorderThickness="1" Width="426" RenderTransformOrigin=".5,0">
+   <Grid>
+    <StackPanel Margin="17,7,17,13">
+     <Grid Height="44">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="3,0,0,0">
+       <Path Data="M0 6 V12 M4 2 V15 M8 0 V18 M12 4 V14 M16 7 V11" Stroke="#FF9050" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"/>
+       <TextBlock Text="AeroCue" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center" Margin="9,0,0,0"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,-6,0">
+       <Button Name="Help" Style="{StaticResource Bare}" AutomationProperties.Name="Commands"><Path Style="{StaticResource Line}" Data="M1 9 A8 8 0 1 1 17 9 A8 8 0 1 1 1 9 M6.5 6.6 C6.8 3.5 12.6 3.8 11.5 7.2 C11 8.5 9 8.6 9 10 M9 13 V13.3"/></Button>
+       <Button Name="Minimize" Style="{StaticResource Bare}" AutomationProperties.Name="Collapse"><Path Style="{StaticResource Line}" Data="M0,8 L7,1 14,8"/></Button>
+       <Button Name="Quit" Style="{StaticResource Bare}" AutomationProperties.Name="Quit AeroCue"><Path Style="{StaticResource Line}" Data="M1 1 L13 13 M1 13 L13 1"/></Button>
+      </StackPanel>
+     </Grid>
+     <ScrollViewer VerticalScrollBarVisibility="Auto" Name="Viewport">
+      <StackPanel Margin="1,5,1,0">
+       <StackPanel Name="Inputs">
+        <StackPanel Name="MainPage">
+         <Grid Name="Meters" Visibility="Collapsed" Height="54">
+          <Canvas Name="Waves" Width="350" Height="80" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <TextBlock Name="MicText" Text="Listening" FontSize="13" Foreground="#FFB581" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+         </Grid>
+         <Border Name="Composer" Background="#A111100F" BorderBrush="#6657524D" CornerRadius="19" BorderThickness="1" Padding="9,10,9,8">
+          <StackPanel>
+           <Grid Margin="5,2,4,6">
+            <TextBlock Text="Type a command or question…" Foreground="#AAA7A0" IsHitTestVisible="False" FontSize="15" Margin="2,1,0,0">
+             <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Question}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+            </TextBlock>
+            <TextBox Name="Question" SelectionBrush="#DE873B" CaretBrush="#FBA468" MaxLength="4000" Height="50" AcceptsReturn="True" FontSize="15" AutomationProperties.Name="Your command"/>
+           </Grid>
+           <Image Name="Preview" MaxHeight="118" HorizontalAlignment="Left" Stretch="Uniform" Cursor="Hand" Margin="3,0,0,3"/>
+           <Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+             <Button Name="Snip" Style="{StaticResource Bare}" AutomationProperties.Name="Snip"><Path Style="{StaticResource Line}" Data="M0,6 V2 Q0,0 2,0 H6 M12,0 H16 Q18,0 18,2 V6 M18,12 V16 Q18,18 16,18 H12 M6,18 H2 Q0,18 0,16 V12 M4,9 H14"/></Button>
+             <Button Name="Attach" Style="{StaticResource Bare}" AutomationProperties.Name="Paste image"><Path Name="AttachIcon" Style="{StaticResource Line}" Data="M2,0 H16 Q18,0 18,2 V16 Q18,18 16,18 H2 Q0,18 0,16 V2 Q0,0 2,0 M3,18 L12,9 Q13,8 14,9 L18,13 M8,6 A2,2 0 1 1 4,6 A2,2 0 1 1 8,6"/></Button>
+             <Button Name="Clear" Style="{StaticResource Bare}" AutomationProperties.Name="Clear input"><Path Style="{StaticResource Line}" Data="M1 5 H17 M6 4 V2 H12 V4 M3 5 L4 17 Q4 19 6 19 H12 Q14 19 14 17 L15 5 M7 9 V15 M11 9 V15"/></Button>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+             <Button Name="Ask" Background="#19FFFAF4" Foreground="#F0EBE5" FontSize="13" Padding="12,6" MinHeight="37">
+              <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Line}" Data="M5,14 H14 C20,14 20,6 15,6 C13,-1 3,1 4,7 C-1,7 -1,14 5,14 Z" Margin="0,0,7,0"/><TextBlock Text="Ask AI"/></StackPanel>
+             </Button>
+             <Button Name="Do" Margin="7,0,0,0" Background="{StaticResource Pearl}" Foreground="#221E19" FontSize="13" Padding="13,6" MinHeight="37">
+              <StackPanel Orientation="Horizontal"><TextBlock Text="Review action"/><Path Style="{StaticResource Line}" Data="M0,6 H12 M7,1 L12,6 7,11" Margin="9,0,0,0"/></StackPanel>
+             </Button>
+            </StackPanel>
+           </Grid>
+          </StackPanel>
+         </Border>
+        </StackPanel>
+        <StackPanel Name="Prefs" Visibility="Collapsed" Margin="4,0,4,0">
+         <TextBlock Text="Voice &amp; cloud" FontSize="21" FontWeight="SemiBold" Margin="0,3,0,5"/>
+         <TextBlock Text="Groq (gsk_) and Gemini support speech and AI. Grok (xai-) is for speech only. Provider charges may apply." Style="{StaticResource Caption}" Margin="0,0,0,14"/>
+         <TextBlock Text="Cloud provider" FontWeight="SemiBold" Margin="0,0,0,6"/>
+         <ComboBox Name="Provider" SelectedIndex="0"><ComboBoxItem>Groq</ComboBoxItem><ComboBoxItem>Gemini</ComboBoxItem><ComboBoxItem>Grok</ComboBoxItem></ComboBox>
+         <Grid Margin="0,14,0,6"><TextBlock Text="API key" FontWeight="SemiBold"/><TextBlock Text="This session only" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12" Foreground="#C7C1B8"/></Grid>
+         <Border Background="#880F0E0D" BorderBrush="#54514D" BorderThickness="1" CornerRadius="13" Height="44">
+          <Grid Margin="13,0">
+           <TextBlock Name="KeyHint" Text="Paste your Groq API key" Foreground="#A9A7A3" IsHitTestVisible="False" VerticalAlignment="Center"/>
+           <PasswordBox Name="Key" SelectionBrush="#DE873B" CaretBrush="#FBA468" VerticalContentAlignment="Center" Background="Transparent" Foreground="White" BorderThickness="0" MaxLength="512" Margin="0,0,36,0"/>
+           <Button Name="Forget" Style="{StaticResource Bare}" HorizontalAlignment="Right" Margin="0,0,-10,0" AutomationProperties.Name="Forget API key"><Path Style="{StaticResource Line}" Data="M1 1 L12 12 M12 1 L1 12"/></Button>
+          </Grid>
+         </Border>
+         <Button Name="LoadKey" Style="{StaticResource Bare}" Foreground="#FFB67B" FontSize="13" Content="Use key from Windows…" HorizontalAlignment="Left" AutomationProperties.Name="Load saved key"/>
+         <CheckBox Name="Quick" Foreground="#FFE2C9" Margin="0,3,0,4" Content="Hands-free opening for this session"/>
+         <TextBlock Style="{StaticResource Caption}" Margin="0,0,0,8" Text="Allow spoken commands to open supported sites and apps without another click. Nearby voices can trigger them."/>
+         <TextBlock Text="Read aloud" FontWeight="SemiBold" Margin="0,5,0,6"/>
+         <ComboBox Name="Voices"/>
+         <TextBlock Style="{StaticResource Caption}" Text="Windows voices play only when you choose Read aloud." Margin="0,6,0,15"/>
+         <Button Name="Done" Content="Done" Background="{StaticResource Pearl}" Foreground="#221E19"/>
+        </StackPanel>
+        <StackPanel Name="Examples" Visibility="Collapsed" Margin="4,1,4,0">
+         <TextBlock Text="Try a command" FontSize="21" FontWeight="SemiBold"/>
+         <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,13" Text="Choose a sample to fill the box. Review action shows exactly what will happen before you allow it."/>
+         <UniformGrid Columns="2" Rows="2">
+          <Button Name="CalcExample" Content="Calculate: 12 × 25" Margin="0,0,4,8"/>
+          <Button Name="NoteExample" Content="Open Notepad" Margin="4,0,0,8"/>
+          <Button Name="FolderExample" Content="Open Downloads" Margin="0,0,4,0"/>
+          <Button Name="HindiExample" Content="YouTube khol do" Margin="4,0,0,0"/>
+         </UniformGrid>
+         <TextBlock Style="{StaticResource Caption}" Margin="0,14,0,0" Text="Try Hello open YouTube, open ChatGPT. For a window try Scroll down, Next tab, Click Back or Type hello in a selected Notepad window."/>
+         <TextBlock Text="Ask about your screen" Margin="0,14,0,4" FontWeight="SemiBold"/>
+         <TextBlock Style="{StaticResource Caption}" Text="Snip → Paste image → Ask AI for guidance. To control a window use Review action. Choose Listen + open on first mic use for direct site and app launches."/>
+         <UniformGrid Columns="2" Margin="0,15,0,0"><Button Name="Demo" Content="Preview motion" Margin="0,0,4,0"/><Button Name="Back" Content="Back to AeroCue" Background="{StaticResource Pearl}" Foreground="#221E19" Margin="4,0,0,0"/></UniformGrid>
+        </StackPanel>
+       </StackPanel>
+       <Button Name="Discard" Content="Cancel voice session  ·  Esc" Background="#803C28" Visibility="Collapsed" Margin="0,6"/>
+       <Button Name="Stop" Visibility="Collapsed" Background="#803C28" Content="Cancel request" Margin="0,6"/>
+       <StackPanel Name="VoiceTasks" Margin="0,4,0,0"/>
+       <StackPanel Name="Result">
+        <TextBox Name="Reply" Visibility="Collapsed" IsReadOnly="True" MaxHeight="165" Margin="5,14,5,10"/>
+        <Grid Name="ReplyActions" Visibility="Collapsed"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+         <Button Name="Speak" Content="Read aloud" Margin="0,0,4,0"/>
+         <Button Name="Save" Grid.Column="1" Content="Save as note…" Margin="4,0,0,0"/>
+        </Grid>
+       </StackPanel>
+       <Grid Margin="5,11,5,1"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top"><Ellipse Name="StateDot" Fill="#FFA663" Width="6" Height="6" Margin="0,1,7,0"/><TextBlock Name="Badge" FontWeight="SemiBold" Text="Ready" FontSize="12" Foreground="#EAE5DF"/></StackPanel>
+        <TextBlock Grid.Column="1" Name="Status" Foreground="#B3AFA9" FontSize="12" Text="Mic off  ·  Nothing shared" TextAlignment="Right" TextWrapping="Wrap" Margin="11,0,0,0"/>
+       </Grid>
+      </StackPanel>
+     </ScrollViewer>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Grid Name="Dock" VerticalAlignment="Top" HorizontalAlignment="Center" Width="234" Height="96">
+   <Grid Name="Bridge" Visibility="Collapsed" Background="#01FFFFFF" Margin="0,0,0,0"/>
+   <Grid Name="Satellites" Visibility="Collapsed" VerticalAlignment="Center" Margin="0,10,0,0">
+    <Button Name="SideSettings" Style="{StaticResource Orbit}" HorizontalAlignment="Left" Margin="8,0,0,0" AutomationProperties.Name="Settings"><Path Style="{StaticResource Line}" Data="M1,5 H6 M12,5 H21 M1,15 H12 M18,15 H21 M12,5 A3,3 0 1 1 6,5 A3,3 0 1 1 12,5 M18,15 A3,3 0 1 1 12,15 A3,3 0 1 1 18,15"/></Button>
+    <Button Name="Mic" HorizontalAlignment="Right" Margin="0,0,8,0" Style="{StaticResource Orbit}" Background="#FF9D58" Foreground="#2D1A10" AutomationProperties.Name="Microphone">
+     <!-- Lucide, ISC. License in Lucide-LICENSE.txt -->
+     <Grid Width="23" Height="23">
+      <Viewbox Margin="3,0"><Path Name="MicIcon" Data="M12,19 V22 M19,10 V12 A7,7 0 0 1 5,12 V10 M9,5 A3,3 0 0 1 15,5 V12 A3,3 0 0 1 9,12 Z" Stroke="#331F10" StrokeLineJoin="Round" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Viewbox>
+      <Border Name="StopIcon" Visibility="Collapsed" Width="16" Height="16" CornerRadius="4" Background="#5F1012"/>
+     </Grid>
+    </Button>
+   </Grid>
+   <Grid Name="Head" Visibility="Collapsed" Width="110" Height="96">
+    <Ellipse Name="Ground" Width="85" Height="17" VerticalAlignment="Bottom" Margin="0,0,0,3" IsHitTestVisible="False"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#8A120C04" Offset="0"/><GradientStop Color="#00100800" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+   <Button Name="Toggle" ToolTipService.InitialShowDelay="580" Padding="0" Background="Transparent" AutomationProperties.Name="Toggle voice. Right click for keyboard.">
+    <Button.Template><ControlTemplate TargetType="Button"><Border Background="Transparent"><ContentPresenter/></Border></ControlTemplate></Button.Template>
+    <Viewport3D Name="Mascot" Width="106" Height="94" IsHitTestVisible="False"/>
+   </Button>
+   </Grid>
+   <Button Name="Rest" Visibility="Visible" VerticalAlignment="Top" Width="70" MinHeight="0" Height="24" Padding="0" BorderThickness="0" Cursor="Hand" AutomationProperties.Name="Reveal AeroCue">
+    <Button.Template><ControlTemplate TargetType="Button">
+     <Border Background="Transparent" Padding="1,0,1,4"><Border Background="#FC181817" BorderBrush="#96D2CCC6" BorderThickness="1" CornerRadius="12">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+       <Ellipse Fill="#FF9851" Width="5" Height="5" VerticalAlignment="Center" Margin="0,0,9,0"/>
+       <Path Stroke="#F8F4ED" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="2.3" Data="M0,4 V6 M4.8,2 V8 M9.6,0 V10 M14.4,2.5 V7.5 M19.2,4 V6"/>
+      </StackPanel>
+     </Border></Border>
+    </ControlTemplate></Button.Template>
+   </Button>
+  </Grid>
+ </Grid>
+</Window>
